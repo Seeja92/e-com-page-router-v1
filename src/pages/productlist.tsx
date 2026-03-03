@@ -17,7 +17,7 @@ interface Product {
   description: string;
   price: number;
   category: string;
-  image: string;
+  images: string;
 }
 
 // Props type for the page
@@ -96,7 +96,7 @@ const ProductList: NextPage<ProductListProps> = ({ products, error }) => {
           {products.map((product) => (
             <div key={product.id}>
               <div>
-                <img src={product.image} width={200} height={200} />
+                <img src={product.images} width={200} height={200} />
 
                 <div>
                   <Link href={"/products/" + product.id}>{product.title}</Link>
@@ -131,24 +131,24 @@ export const getServerSideProps: GetServerSideProps<
 > = async () => {
   try {
     // Example API endpoint (replace with your backend API)
-    const response = await fetch("https://fakestoreapi.com/products");
-
+    const response = await fetch("https://dummyjson.com/products");
+    const data = await response.json();
     if (!response.ok) {
       throw new Error(`Failed to fetch products: ${response.statusText}`);
     }
 
-    const data = await response.json();
+    return { props: { products:data.products}, };
 
     // Map API data to our Product type
     const products: Product[] = data.map((item: any) => ({
       id: item.id,
       title: item.title,
       price: item.price,
-      image: item.image,
+      images: item.images,
       description: item.description,
     }));
 
-    return { props: { products } };
+    
   } catch (err: any) {
     return {
       props: {

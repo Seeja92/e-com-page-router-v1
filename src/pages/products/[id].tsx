@@ -7,7 +7,7 @@ export interface Product {
   title: string;
   description: string;
   price: number;
-  image: string;
+  images: string;
 }
 import { GetServerSideProps, NextPage } from "next";
 
@@ -33,7 +33,7 @@ const ProductPage: NextPage<ProductPageProps> = ({ product, error }) => {
       </Head>
       <div style={{ padding: "20px", maxWidth: "600px", margin: "auto" }}>
         <h1>{product.title}</h1>
-        <img src={product.image} alt={product.title} width={150} height={150} />
+        <img src={product.images} alt={product.title} width={150} height={150} />
         <p>{product.description}</p>
         <h3>Price: ₹{product.price}</h3>
         <button
@@ -55,7 +55,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   console.log("context:", context);
   try {
     // Example: Replace with your real API endpoint
-    const res = await fetch("https://fakestoreapi.com/products/" + id);
+    const res = await fetch("https://dummyjson.com/products/" + id);
 
     console.log("data is :", res);
     if (!res.ok) {
@@ -71,7 +71,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
       title: data.title,
       description: data.description,
       price: data.price,
-      image: data.image,
+      images: data.images,
     };
 
     return { props: { product } };

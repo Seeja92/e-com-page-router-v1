@@ -42,7 +42,7 @@ export default function Cart() {
           <h2>Your Cart</h2>
           {cartItems.map((cartitem: any) => (
             <div className="cart-item" key={cartitem.id}>
-              <img src={cartitem.image} alt="image-title" />
+              <img src={cartitem.images} alt="image-title" />
               <div className="cart-item-details">
                 <h3>{cartitem.title}</h3>
                 <p>Price : ${cartitem.price}</p>
